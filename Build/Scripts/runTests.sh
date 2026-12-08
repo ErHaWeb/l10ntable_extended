@@ -28,10 +28,13 @@ Options:
         cglFix            PHP coding guidelines (fix)
         phpstan           PHPStan
         functional        Functional tests (sqlite)
+        artefact          Create and verify the TER package of the current working directory
+                          in tailor-version-artefact/
         renderDocs        Render the English and German manual (docker or podman), fail on
                           warnings
         clean             Remove all generated files: .Build/, .cache/, var/,
-                          Build/node_modules/, Documentation-GENERATED-temp/
+                          Build/node_modules/, Documentation-GENERATED-temp/,
+                          tailor-version-artefact/
     -t <13|14>            TYPO3 major version for composerInstall (default: 14)
     -p <8.2|8.3|8.4|8.5|8.6>
                           PHP version of the container image (default: 8.2)
@@ -173,6 +176,9 @@ case ${TEST_SUITE} in
     functional)
         runPhp "typo3DatabaseDriver=pdo_sqlite php -d memory_limit=1G .Build/bin/phpunit -c Build/phpunit/FunctionalTests.xml" "$@"
         ;;
+    artefact)
+        runPhp "bash Build/Scripts/testTerArtefact.sh"
+        ;;
     renderDocs)
         if [ "${CONTAINER_BIN}" = "host" ]; then
             echo "renderDocs requires docker or podman" >&2
@@ -184,7 +190,7 @@ case ${TEST_SUITE} in
         ;;
     clean)
         # composerInstall creates var/, renderDocs Documentation-GENERATED-temp/
-        removeGenerated .Build .cache var Build/node_modules Documentation-GENERATED-temp
+        removeGenerated .Build .cache var Build/node_modules Documentation-GENERATED-temp tailor-version-artefact
         ;;
     *)
         loadHelp >&2

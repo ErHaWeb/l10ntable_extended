@@ -46,6 +46,9 @@ jobs:
       - name: Check TypeScript and compiled JavaScript
         run: Build/Scripts/runTests.sh -s checkJs -b host
 
+      - name: Create and verify the TER package
+        run: Build/Scripts/runTests.sh -s artefact -p 8.4 -b docker
+
       - name: Render documentation
         run: Build/Scripts/runTests.sh -s renderDocs -b docker
 

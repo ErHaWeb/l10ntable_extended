@@ -13,6 +13,7 @@
 /Build/node_modules/
 /var/
 /Documentation-GENERATED-temp
+/tailor-version-artefact
 
 # Crowdin translations, provided by the TYPO3 language packs
 /Resources/Private/Language/*.locallang*.xlf

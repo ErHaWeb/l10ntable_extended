@@ -69,6 +69,9 @@ Build/Scripts/runTests.sh -s composerInstall -t 14
 Build/Scripts/runTests.sh -s functional
 ```
 
+The release process and notes on future modernization are documented in
+[MAINTENANCE.md](MAINTENANCE.md).
+
 ## Documentation and support
 
 - [Official documentation](https://docs.typo3.org/p/erhaweb/l10ntable-extended/main/en-us/)
