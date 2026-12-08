@@ -1,0 +1,17 @@
+"sys_file_storage"
+,"uid","pid","name","driver","configuration","is_browsable","is_public","is_writable","is_online"
+,1,0,"fileadmin","Local","<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?><T3FlexForms><data><sheet index=""sDEF""><language index=""lDEF""><field index=""basePath""><value index=""vDEF"">fileadmin/</value></field><field index=""pathType""><value index=""vDEF"">relative</value></field><field index=""caseSensitive""><value index=""vDEF"">1</value></field></language></sheet></data></T3FlexForms>",1,1,1,1
+"sys_file"
+,"uid","pid","storage","type","identifier","extension","mime_type","name"
+,1,0,1,5,"/document.pdf","pdf","application/pdf","document.pdf"
+"sys_file_reference"
+,"uid","pid","uid_local","uid_foreign","tablenames","fieldname","sorting_foreign","sys_language_uid","l10n_parent","title"
+,1,23,1,23,"pages","media",1,0,0,"Default title"
+,2,23,1,24,"pages","media",1,1,1,"German title"
+"pages"
+,"uid","pid","title","sys_language_uid","l10n_parent","l10n_source","doktype","perms_everybody","author","author_email","media","abstract","l10n_state"
+,20,1,"Page C",0,0,0,1,31,"Default author","default@example.com",0,"Default abstract",
+,21,1,"Page C DE",1,20,20,1,31,"German author","german@example.com",0,"German abstract","{""author"":""custom"",""author_email"":""custom"",""media"":""parent""}"
+,22,1,"Page C AT",2,20,21,1,31,"German author","austrian@example.com",0,"Austrian abstract","{""author"":""source"",""author_email"":""custom"",""media"":""parent""}"
+,23,1,"Page D",0,0,0,1,31,"Default author","default@example.com",1,"Default abstract",
+,24,1,"Page D DE",1,23,23,1,31,"Default author","german@example.com",1,"German abstract","{""author"":""parent"",""author_email"":""custom"",""media"":""parent""}"

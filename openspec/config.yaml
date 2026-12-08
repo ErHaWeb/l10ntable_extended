@@ -1,0 +1,4 @@
+schema: spec-driven
+
+context: |
+  Read AGENTS.md in the repository root first. Its development guidelines are binding for all artifacts and tasks.

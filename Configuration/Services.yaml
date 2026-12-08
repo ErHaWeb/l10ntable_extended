@@ -1,0 +1,14 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  ErHaWeb\L10ntableExtended\:
+    resource: '../Classes/*'
+
+  # Scoped UriBuilder for the Localization Overview only. All other consumers
+  # keep the Core UriBuilder service (no global XCLASS).
+  TYPO3\CMS\Info\Controller\TranslationStatusController:
+    bind:
+      TYPO3\CMS\Backend\Routing\UriBuilder: '@ErHaWeb\L10ntableExtended\Routing\LocalizationOverviewUriBuilder'
