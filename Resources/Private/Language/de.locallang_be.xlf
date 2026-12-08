@@ -3,21 +3,21 @@
   <file source-language="en" datatype="plaintext" original="EXT:l10ntable_extended/Resources/Private/Language/locallang_be.xlf" date="2026-12-08T12:00:00Z" product-name="l10ntable_extended" target-language="de">
     <header/>
     <body>
-      <trans-unit id="button.selectFields">
+      <trans-unit id="button.selectFields" approved="yes">
         <source>Select fields</source>
-        <target state="needs-translation">Select fields</target>
+        <target state="final">Felder auswählen</target>
       </trans-unit>
-      <trans-unit id="modal.title">
+      <trans-unit id="modal.title" approved="yes">
         <source>Select fields to edit</source>
-        <target state="needs-translation">Select fields to edit</target>
+        <target state="final">Zu bearbeitende Felder auswählen</target>
       </trans-unit>
-      <trans-unit id="modal.reset">
+      <trans-unit id="modal.reset" approved="yes">
         <source>Reset to default</source>
-        <target state="needs-translation">Reset to default</target>
+        <target state="final">Auf Standard zurücksetzen</target>
       </trans-unit>
-      <trans-unit id="error.update">
+      <trans-unit id="error.update" approved="yes">
         <source>The field selection could not be saved.</source>
-        <target state="needs-translation">The field selection could not be saved.</target>
+        <target state="final">Die Feldauswahl konnte nicht gespeichert werden.</target>
       </trans-unit>
     </body>
   </file>
