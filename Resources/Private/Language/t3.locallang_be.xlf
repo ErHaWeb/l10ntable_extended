@@ -1,19 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
-  <file source-language="en" original="messages" datatype="plaintext" product-name="l10ntable_extended" date="2024-03-12T01:01:12+01:00" target-language="t3">
+  <file source-language="en" datatype="plaintext" original="EXT:l10ntable_extended/Resources/Private/Language/locallang_be.xlf" date="2026-12-08T12:00:00Z" product-name="l10ntable_extended" target-language="t3">
     <header/>
     <body>
-      <trans-unit id="extmng.enableUserSettings" resname="extmng.enableUserSettings">
-        <source>Enable user settings:If enabled, backend users can select in the user settings which fields are available when using the "Edit all" buttons under "Info" → "Localization overview". If not empty, the backend user selection overrides the TSconfig setting `tx_l10ntableextended.replaceColumnsList`.</source>
-        <target>crwdns313644:0crwdne313644:0</target>
+      <trans-unit id="button.selectFields">
+        <source>Select fields</source>
+        <target>crwdns422157:0crwdne422157:0</target>
       </trans-unit>
-      <trans-unit id="usersettings" resname="usersettings">
-        <source>Localization Overview</source>
-        <target>crwdns311012:0crwdne311012:0</target>
+      <trans-unit id="modal.title">
+        <source>Select fields to edit</source>
+        <target>crwdns422159:0crwdne422159:0</target>
       </trans-unit>
-      <trans-unit id="usersettings.replaceColumnsList" resname="usersettings.replaceColumnsList">
-        <source>Select which fields are available when using the "Edit all" buttons under "Info" → "Localization overview".</source>
-        <target>crwdns313646:0crwdne313646:0</target>
+      <trans-unit id="modal.reset">
+        <source>Reset to default</source>
+        <target>crwdns422161:0crwdne422161:0</target>
+      </trans-unit>
+      <trans-unit id="error.update">
+        <source>The field selection could not be saved.</source>
+        <target>crwdns422163:0crwdne422163:0</target>
       </trans-unit>
     </body>
   </file>
