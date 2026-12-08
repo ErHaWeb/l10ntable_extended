@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "description": "Builds Resources/Public/JavaScript with Build/Scripts/runTests.sh. Not needed to install or run the extension.",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "tsc -p tsconfig.typo3.json && tsc -p tsconfig.v13.json && tsc && esbuild Sources/TypeScript/*.ts --format=esm --target=es2022 --minify"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "lit": "3.3.1",
+    "typescript": "6.0.3",
+    "typo3-v13": "npm:typo3-typescript-sources@13.4.40",
+    "typo3-v14": "npm:typo3-typescript-sources@14.3.12"
+  }
+}

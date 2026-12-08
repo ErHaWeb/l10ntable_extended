@@ -1,7 +1,8 @@
 {
 	"name": "erhaweb/l10ntable-extended",
-	"type": "typo3-cms-extension",
 	"description": "Extended Localization Overview - Select the page fields to edit in TYPO3's Localization Overview.",
+	"license": "GPL-2.0-or-later",
+	"type": "typo3-cms-extension",
 	"keywords": [
 		"TYPO3",
 		"extension",
@@ -11,21 +12,20 @@
 		"Localization",
 		"Multi-record editing"
 	],
-	"homepage": "https://extensions.typo3.org/extension/l10ntable_extended",
-	"support": {
-		"source": "https://github.com/ErHaWeb/l10ntable_extended",
-		"issues": "https://github.com/ErHaWeb/l10ntable_extended/issues",
-		"docs": "https://docs.typo3.org/p/erhaweb/l10ntable-extended/main/en-us/"
-	},
 	"authors": [
 		{
 			"name": "Eric Harrer",
-			"role": "Developer",
 			"email": "info@eric-harrer.de",
-			"homepage": "https://www.eric-harrer.de"
+			"homepage": "https://www.eric-harrer.de",
+			"role": "Developer"
 		}
 	],
-	"license": "GPL-2.0-or-later",
+	"homepage": "https://extensions.typo3.org/extension/l10ntable_extended",
+	"support": {
+		"issues": "https://github.com/ErHaWeb/l10ntable_extended/issues",
+		"source": "https://github.com/ErHaWeb/l10ntable_extended",
+		"docs": "https://docs.typo3.org/p/erhaweb/l10ntable-extended/main/en-us/"
+	},
 	"require": {
 		"php": "^8.2",
 		"typo3/cms-backend": "^13.4.18 || ^14.3",
@@ -33,7 +33,31 @@
 		"typo3/cms-info": "^13.4.18 || ^14.3"
 	},
 	"require-dev": {
-		"roave/security-advisories": "dev-latest"
+		"friendsofphp/php-cs-fixer": "^3.64",
+		"phpstan/phpstan": "^2.1",
+		"phpunit/phpunit": "^11.5",
+		"typo3/coding-standards": "^0.8",
+		"typo3/testing-framework": "^9.0"
+	},
+	"autoload": {
+		"psr-4": {
+			"ErHaWeb\\L10ntableExtended\\": "Classes"
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"ErHaWeb\\L10ntableExtended\\Tests\\": "Tests"
+		}
+	},
+	"config": {
+		"allow-plugins": {
+			"typo3/class-alias-loader": true,
+			"typo3/cms-composer-installers": true
+		},
+		"bin-dir": ".Build/bin",
+		"lock": false,
+		"sort-packages": true,
+		"vendor-dir": ".Build/vendor"
 	},
 	"extra": {
 		"typo3/cms": {
@@ -41,12 +65,8 @@
 			"version": "1.0.3",
 			"Package": {
 				"providesPackages": {}
-			}
-		}
-	},
-	"autoload": {
-		"psr-4": {
-			"ErHaWeb\\L10ntableExtended\\": "Classes"
+			},
+			"web-dir": ".Build/Web"
 		}
 	}
 }

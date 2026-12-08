@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Validation and lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Validate composer.json
+        run: Build/Scripts/runTests.sh -s composerValidate -b docker
+
+      - name: Install TYPO3 test setup
+        run: Build/Scripts/runTests.sh -s composerInstall -t 14 -p 8.4 -b docker
+
+      - name: Lint PHP
+        run: Build/Scripts/runTests.sh -s lintPhp -p 8.4 -b docker
+
+      - name: Lint YAML
+        run: Build/Scripts/runTests.sh -s lintYaml -p 8.4 -b docker
+
+      - name: Lint XLIFF
+        run: Build/Scripts/runTests.sh -s lintXliff -p 8.4 -b docker
+
+      - name: Check TypeScript and compiled JavaScript
+        run: Build/Scripts/runTests.sh -s checkJs -b host
+
+      - name: Render documentation
+        run: Build/Scripts/runTests.sh -s renderDocs -b docker
+
+      - name: Validate OpenSpec
+        run: npx --yes @fission-ai/openspec@1.16.1 validate --all --strict --no-interactive
+
+  static-analysis:
+    name: TYPO3 ${{ matrix.typo3 }} static analysis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        typo3: ['13', '14']
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install TYPO3 test setup
+        run: Build/Scripts/runTests.sh -s composerInstall -t ${{ matrix.typo3 }} -p 8.4 -b docker
+
+      - name: Coding guidelines
+        run: Build/Scripts/runTests.sh -s cgl -p 8.4 -b docker
+
+      - name: PHPStan
+        run: Build/Scripts/runTests.sh -s phpstan -p 8.4 -b docker
+
+  tests:
+    name: TYPO3 ${{ matrix.typo3 }} / PHP ${{ matrix.php }} tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - typo3: '13'
+            php: '8.2'
+          - typo3: '13'
+            php: '8.3'
+          - typo3: '13'
+            php: '8.4'
+          - typo3: '13'
+            php: '8.5'
+          - typo3: '13'
+            php: '8.6'
+          - typo3: '14'
+            php: '8.2'
+          - typo3: '14'
+            php: '8.3'
+          - typo3: '14'
+            php: '8.4'
+          - typo3: '14'
+            php: '8.5'
+          - typo3: '14'
+            php: '8.6'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install TYPO3 test setup
+        run: Build/Scripts/runTests.sh -s composerInstall -t ${{ matrix.typo3 }} -p ${{ matrix.php }} -b docker
+
+      - name: Functional tests
+        run: Build/Scripts/runTests.sh -s functional -p ${{ matrix.php }} -b docker

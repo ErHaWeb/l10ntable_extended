@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "module": "es2022",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": [],
+    "paths": {
+      "@typo3/*.js": ["./node_modules/.typo3-types/typo3-v14/*.d.ts"],
+      "@typo3/*": ["./node_modules/.typo3-types/typo3-v14/*.d.ts"]
+    }
+  },
+  "include": ["./Sources/TypeScript/**/*.ts"]
+}

@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@typo3/*.js": ["./node_modules/.typo3-types/typo3-v13/*.d.ts"],
+      "@typo3/*": ["./node_modules/.typo3-types/typo3-v13/*.d.ts"]
+    }
+  }
+}

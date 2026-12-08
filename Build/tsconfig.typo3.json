@@ -1,0 +1,18 @@
+{
+  // Generates type declarations from the sources of TYPO3 v13 and v14, without checking the sources themselves.
+  // backend/tree is excluded, because tsc cannot create declarations for its anonymous classes.
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "es2022",
+    "moduleResolution": "bundler",
+    "noCheck": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "experimentalDecorators": true,
+    "types": [],
+    "rootDir": "./node_modules",
+    "outDir": "./node_modules/.typo3-types"
+  },
+  "include": ["./node_modules/typo3-v*/backend/**/*.ts", "./node_modules/typo3-v*/core/**/*.ts"],
+  "exclude": ["./node_modules/*/backend/tests", "./node_modules/*/backend/tree", "./node_modules/*/core/tests"]
+}

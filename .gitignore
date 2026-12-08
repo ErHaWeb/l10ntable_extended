@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# IDE, editor and AI assistant metadata
+.idea
+.vscode
+/.claude/
+/.codex/
+
+# Local caches and generated build artifacts
+/.Build/
+/.cache/
+/Build/node_modules/
+/var/
+/Documentation-GENERATED-temp
+
+# Crowdin translations, provided by the TYPO3 language packs
+/Resources/Private/Language/*.locallang*.xlf
