@@ -1,0 +1,20 @@
+0.2.0 - 8. September 2023
+=========================
+
+.. contents::
+   :local:
+   :depth: 3
+
+Breaking Changes
+----------------
+Keine Breaking Changes!
+
+Alle Änderungen
+---------------
+Alle Änderungen dieses Releases: ::
+
+    2023-09-08 [DOCS] Add new features to the documentation (Commit 614e267 by Eric Harrer)
+    2023-09-08 [TASK] Compatibility with PHP 7.4 (Commit 1e49ebb by Eric Harrer)
+    2023-09-08 [FEATURE] Backend user setting to select field list as non-admin user (Commit 6a5280b by Eric Harrer)
+
+Änderungslisten werden vor dem Release-Commit mit ``git log $(git describe --tags --abbrev=0)..HEAD --abbrev-commit --pretty='%ad %s (Commit %h by %an)' --date=short`` erstellt.

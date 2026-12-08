@@ -1,0 +1,18 @@
+0.3.0 - January 29, 2024
+========================
+
+.. contents::
+   :local:
+   :depth: 3
+
+Breaking changes
+----------------
+No breaking changes!
+
+All Changes
+-----------
+This is a list of all changes in this release: ::
+
+    2024-01-29 [FEATURE] Add possibility to modify default language button as well (Commit a51f770 by Eric Harrer)
+
+Lists of changes are created before the release commit by using ``git log $(git describe --tags --abbrev=0)..HEAD --abbrev-commit --pretty='%ad %s (Commit %h by %an)' --date=short``.

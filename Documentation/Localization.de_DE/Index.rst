@@ -44,3 +44,10 @@ Auswahl der zu bearbeitenden Seitenfelder in der
     Upgrade/Index
     KnownProblems/Index
     Developer/Index
+
+..  Meta-Menü
+
+..  toctree::
+    :hidden:
+
+    Changelog/Index

@@ -1,0 +1,20 @@
+0.1.0 - September 07, 2023
+==========================
+
+.. contents::
+   :local:
+   :depth: 3
+
+Breaking changes
+----------------
+No breaking changes!
+
+All Changes
+-----------
+This is a list of all changes in this release: ::
+
+    2023-09-07 [TASK] Add TYPO3 11 backward compatibility (Commit 541d5a4 by Eric Harrer)
+    2023-09-07 [TASK] Update extension meta files (Commit 37ea649 by Eric Harrer)
+    2023-09-07 first commit (Commit 0ca5d3e by Eric Harrer)
+
+Lists of changes are created before the release commit by using ``git log $(git describe --tags --abbrev=0)..HEAD --abbrev-commit --pretty='%ad %s (Commit %h by %an)' --date=short``.

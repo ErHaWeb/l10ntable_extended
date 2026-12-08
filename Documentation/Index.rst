@@ -43,3 +43,10 @@ Select the page fields to edit in TYPO3's :guilabel:`Localization Overview`.
     Upgrade/Index
     KnownProblems/Index
     Developer/Index
+
+..  Meta Menu
+
+..  toctree::
+    :hidden:
+
+    Changelog/Index

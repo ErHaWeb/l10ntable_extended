@@ -1,0 +1,18 @@
+1.0.1 - 12. März 2024
+=====================
+
+.. contents::
+   :local:
+   :depth: 3
+
+Breaking Changes
+----------------
+Keine Breaking Changes!
+
+Alle Änderungen
+---------------
+Alle Änderungen dieses Releases: ::
+
+    2024-03-12 [BUGFIX] Fix version constraint in ext_emconf.php (Commit daad170 by Eric Harrer)
+
+Änderungslisten werden vor dem Release-Commit mit ``git log $(git describe --tags --abbrev=0)..HEAD --abbrev-commit --pretty='%ad %s (Commit %h by %an)' --date=short`` erstellt.

@@ -1,0 +1,19 @@
+0.2.1 - 15. September 2023
+==========================
+
+.. contents::
+   :local:
+   :depth: 3
+
+Breaking Changes
+----------------
+Keine Breaking Changes!
+
+Alle Änderungen
+---------------
+Alle Änderungen dieses Releases: ::
+
+    2023-09-15 [BUGFIX] Fix undefined array key errors (Commit 39b6082 by Eric Harrer)
+    2023-09-12 [TASK] Update dependency information (Commit fe46a9e by Eric Harrer)
+
+Änderungslisten werden vor dem Release-Commit mit ``git log $(git describe --tags --abbrev=0)..HEAD --abbrev-commit --pretty='%ad %s (Commit %h by %an)' --date=short`` erstellt.

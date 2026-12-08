@@ -1,0 +1,22 @@
+1.0.0 - March 12, 2024
+======================
+
+.. contents::
+   :local:
+   :depth: 3
+
+Breaking changes
+----------------
+TYPO3 v11 and PHP 7.4 are no longer supported. TYPO3 12.4 or 13 and PHP 8.1 or
+higher are required.
+
+All Changes
+-----------
+This is a list of all changes in this release: ::
+
+    2024-03-12 [TASK] Improve labels (Commit 0e3cc32 by Eric Harrer)
+    2024-03-12 [TASK] Refactor README (Commit da2bc00 by Eric Harrer)
+    2024-03-12 [TASK] Remove debug line (Commit ddafadf by Eric Harrer)
+    2024-03-12 [TASK] Establishing compatibility with v13 (Commit 29b14bf by Eric Harrer)
+
+Lists of changes are created before the release commit by using ``git log $(git describe --tags --abbrev=0)..HEAD --abbrev-commit --pretty='%ad %s (Commit %h by %an)' --date=short``.

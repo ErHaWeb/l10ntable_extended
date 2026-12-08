@@ -1,0 +1,21 @@
+0.1.1 - 7. September 2023
+=========================
+
+.. contents::
+   :local:
+   :depth: 3
+
+Breaking Changes
+----------------
+Keine Breaking Changes!
+
+Alle Änderungen
+---------------
+Alle Änderungen dieses Releases: ::
+
+    2023-09-07 [TASK] Minor optimizations and further comments in the XCLASS code (Commit 7ef532a by Eric Harrer)
+    2023-09-07 [TASK] Add an extension icon (Commit a7c4344 by Eric Harrer)
+    2023-09-07 [TASK] Change the extension title to a more readable one (Commit e77fb59 by Eric Harrer)
+    2023-09-07 [BUGFIX] Fix error: invalid value (www.eric-harrer.de), must be an http/https URL (Commit 3daaec1 by Eric Harrer)
+
+Änderungslisten werden vor dem Release-Commit mit ``git log $(git describe --tags --abbrev=0)..HEAD --abbrev-commit --pretty='%ad %s (Commit %h by %an)' --date=short`` erstellt.

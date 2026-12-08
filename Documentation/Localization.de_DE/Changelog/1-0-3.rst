@@ -1,0 +1,25 @@
+1.0.3 - 21. Oktober 2024
+========================
+
+.. contents::
+   :local:
+   :depth: 3
+
+Breaking Changes
+----------------
+* TYPO3 13 wird ab Version 13.4 unterstützt.
+* Die User-TSconfig-Option ``tx_l10ntableextended.searchColumnsList`` wurde
+  entfernt.
+* Die User-TSconfig-Option ``tx_l10ntableextended.replaceColumnsList`` ist
+  standardmäßig leer. ``addToList()`` ergänzt die Standardfelder von TYPO3 nicht
+  mehr.
+
+Alle Änderungen
+---------------
+Alle Änderungen dieses Releases: ::
+
+    2024-10-21 [TASK] Update composer dependency (Commit 48f351c by Eric Harrer)
+    2024-10-21 [TASK] Reformat files (Commit 2bfa815 by Eric Harrer)
+    2024-10-21 [BUGFIX] Consider new "columnsOnly" array format (Commit 6d51edf by Eric Harrer)
+
+Änderungslisten werden vor dem Release-Commit mit ``git log $(git describe --tags --abbrev=0)..HEAD --abbrev-commit --pretty='%ad %s (Commit %h by %an)' --date=short`` erstellt.
