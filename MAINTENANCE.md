@@ -7,6 +7,8 @@ releases to TER.
 
 Publishing to TER is automated with `.github/workflows/publish-ter.yml` and the
 official TYPO3 Tailor CLI. Packagist reads new tags from GitHub on its own.
+The repository webhook `https://docs-hook.typo3.org` makes docs.typo3.org render
+the manuals after every push to `main` and for every release tag.
 
 ### Required repository secret
 
