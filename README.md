@@ -1,97 +1,77 @@
-# Extended Localization Table
+<img src="Resources/Public/Icons/Extension.svg" alt="" width="64" height="64" align="right">
 
-TYPO3 Extension by Eric Harrer
+# Extended Localization Overview
 
-## Description
+[![CI](https://github.com/ErHaWeb/l10ntable_extended/actions/workflows/ci.yml/badge.svg)](https://github.com/ErHaWeb/l10ntable_extended/actions/workflows/ci.yml)
+[![Packagist Version](https://img.shields.io/packagist/v/erhaweb/l10ntable-extended.svg?label=Packagist)](https://packagist.org/packages/erhaweb/l10ntable-extended)
+[![License](https://img.shields.io/packagist/l/erhaweb/l10ntable-extended.svg)](LICENSE.txt)
+[![TYPO3](https://img.shields.io/badge/TYPO3-v13%20%7C%20v14-ff8700.svg?logo=typo3&logoColor=white)](https://docs.typo3.org/p/erhaweb/l10ntable-extended/main/en-us/Introduction/)
 
-With the assistance of this extension, the **Localization Overview** within the **Info** module gains an
-enhanced `Edit all language overlay records` button, featuring individually customizable fields.
+TYPO3's Localization Overview can open the page properties of all listed pages
+of a language in one editing form, but only with a fixed set of fields. With
+this extension, backend users select the page fields they want to edit directly
+in the module.
 
-![Edit all language overlay records button](Documentation/Images/LocalizationOverview.png)
+For example, the subtitles, URL segments and descriptions for search engines of
+a whole page tree can be translated in one form.
 
-This empowers users to conveniently perform batch edits on configurable page fields on page translations. By default,
-only the `title`, `nav_title` and `hidden` fields are available for batch processing in the translation view. This can
-now be extended to any (existing) page fields.
+## At a glance
 
-![Batch edit pages example with configured fields](Documentation/Images/NewFieldsExample.png)
+| Item | Value |
+|------|-------|
+| Extension key | `l10ntable_extended` |
+| Composer package | [`erhaweb/l10ntable-extended`](https://packagist.org/packages/erhaweb/l10ntable-extended) |
+| TYPO3 support | <code>^13.4.18 &#124;&#124; ^14.3</code> |
+| PHP requirement | `>= 8.2` |
+| License | [GPL-2.0-or-later](LICENSE.txt) |
+| Documentation | [English](https://docs.typo3.org/p/erhaweb/l10ntable-extended/main/en-us/), [German](https://docs.typo3.org/p/erhaweb/l10ntable-extended/main/de-de/) |
+| TER | [extensions.typo3.org](https://extensions.typo3.org/extension/l10ntable_extended) |
+| Source | [GitHub](https://github.com/ErHaWeb/l10ntable_extended) |
+| Issues | [GitHub Issues](https://github.com/ErHaWeb/l10ntable_extended/issues) |
+
+This table describes version 2. Version 1.x supports TYPO3 12.4 and 13.4.
+
+## Highlights
+
+- Edit the page properties of many pages of a language in one form.
+- Select the fields in the Localization Overview, without any configuration.
+- Page fields added to the TCA by other extensions are available as well.
+- The selection is stored per backend user and applies to the default language
+  and all translations.
+- Return to the default fields of TYPO3 at any time.
+- Permissions, validation and saving remain up to FormEngine and DataHandler.
 
 ## Installation
 
-Install the extension via Composer using
-
-```
-composer req erhaweb/l10ntable-extended
+```bash
+composer require erhaweb/l10ntable-extended
 ```
 
-## How to use
+Flush all caches afterwards. Installations without Composer use the package from
+the TYPO3 Extension Repository.
 
-### Global configuration via user TSconfig
+When updating from version 1.x, follow the
+[upgrade instructions](https://docs.typo3.org/p/erhaweb/l10ntable-extended/main/en-us/Upgrade/).
 
-After the installation the following can be defined in the `User TSconfig` to define as administrator for backend user
-groups or single backend users which columns they can edit:
+## Preview
 
-```
-tx_l10ntableextended {
-  replaceColumnsList := addToList(seo_title,description)
-}
-```
+![Localization Overview with the button "Select fields" in the doc header](Documentation/Images/LocalizationOverview.png)
 
-![User TSconfig](Documentation/Images/UserTsConfig.png)
+![Dialog "Select fields to edit" with five selected page fields](Documentation/Images/FieldSelectorLocalizationOverview.png)
 
-In this example, the two fields `seo_title` and `description` would be added to the default fields `title`, `nav_title` and `hidden`.
+## Development
 
-Of course, it is also possible to omit all or some of the fields that are used by default and use only your own fields.
-In this case overwrite the default list via a simple `=` statement.
+The [development guidelines](AGENTS.md) are binding for all contributions.
+`Build/Scripts/runTests.sh -h` lists all tests, checks and build commands:
 
-```
-tx_l10ntableextended {
-  replaceColumnsList = seo_title,description
-}
+```bash
+Build/Scripts/runTests.sh -s composerInstall -t 14
+Build/Scripts/runTests.sh -s functional
 ```
 
-Fields that are not available in the context of a page type (for example, the `seo_title` field for pages of
-type `Folder [254]`) are simply not displayed in the context of batch editing.
+## Documentation and support
 
-Fields that do not exist in `$GLOBALS['TCA']['pages']['columns']` are **not considered at all**.
-
-### Override global configuration in your sitepackage
-
-Please note that your sitepackage must be loaded after the `EXT:l10ntable_extended` so that the default user TSconfig
-can be overwritten at file level.
-
-This can be achieved by adding the following configuration in file `ext_emconf.php` of your sitepackage extension:
-
-```php
-$EM_CONF[$_EXTKEY]['constraints']['depends']['l10ntable_extended'] = '';
-```
-
-### Extension Configuration
-
-Under Admin Tools > Settings > Extension Configuration you can determine whether non-admin backend users can also
-determine the list of editable fields within their User Settings. Set the option for this:
-
-```
-enableUserSettings = 1
-```
-
-![Extension Configuration](Documentation/Images/ExtensionConfiguration.png)
-
-### Configuration via the backend user settings
-
-If the User Settings have been activated in the Extension Configuration, all backend users (also non-admin users) can
-determine the page fields that should be editable via a multiple selection field.
-
-![Backend User Settings](Documentation/Images/BackendUserSettings.png)
-
-## Tipp
-
-The name of the `columnsOnly` parameter, that is evaluated by the `EditDocumentController`, can be customized using
-the following setting.
-
-```
-tx_l10ntableextended {
-  columnsUrlParameter = columnsOnly
-}
-```
-
-However, this should only be necessary if the core decides to use a different parameter to specify the columns to be edited.
+- [Official documentation](https://docs.typo3.org/p/erhaweb/l10ntable-extended/main/en-us/)
+- [TYPO3 Extension Repository](https://extensions.typo3.org/extension/l10ntable_extended)
+- [GitHub issues](https://github.com/ErHaWeb/l10ntable_extended/issues)
+- [Source code](https://github.com/ErHaWeb/l10ntable_extended)

@@ -1,7 +1,7 @@
 {
 	"name": "erhaweb/l10ntable-extended",
 	"type": "typo3-cms-extension",
-	"description": "With the assistance of this extension, the localization overview within the Info module gains an enhanced \"Edit all language overlay records\" button, featuring individually customizable fields. This empowers users to conveniently perform batch edits on configurable page fields on page translations.",
+	"description": "Extended Localization Overview - Select the page fields to edit in TYPO3's Localization Overview.",
 	"keywords": [
 		"TYPO3",
 		"extension",
