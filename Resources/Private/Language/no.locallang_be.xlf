@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" datatype="plaintext" original="EXT:l10ntable_extended/Resources/Private/Language/locallang_be.xlf" date="2026-12-08T12:00:00Z" product-name="l10ntable_extended" target-language="no">
+    <header/>
+    <body>
+      <trans-unit id="button.selectFields" approved="yes">
+        <source>Select fields</source>
+        <target state="final">Velg felter</target>
+      </trans-unit>
+      <trans-unit id="modal.title" approved="yes">
+        <source>Select fields to edit</source>
+        <target state="final">Velg felter som skal redigeres</target>
+      </trans-unit>
+      <trans-unit id="modal.reset" approved="yes">
+        <source>Reset to default</source>
+        <target state="final">Tilbakestill til standard</target>
+      </trans-unit>
+      <trans-unit id="error.update" approved="yes">
+        <source>The field selection could not be saved.</source>
+        <target state="final">Feltvalget kunne ikke lagres.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
