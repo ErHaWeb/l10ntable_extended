@@ -1,0 +1,49 @@
+2.0.0 - December 8, 2026
+========================
+
+.. contents::
+   :local:
+   :depth: 3
+
+Breaking changes
+----------------
+* TYPO3 13.4.18 or 14.3 and PHP 8.2 or higher are required. TYPO3 12.4 and
+  PHP 8.1 are no longer supported.
+* The fields are no longer defined in User TSconfig or in the
+  :guilabel:`User Settings`. All related settings are removed, existing field
+  selections are not migrated.
+* The global XCLASS of the :php:`UriBuilder` is removed.
+
+See :ref:`upgrade-breaking-changes` for the complete list.
+
+Upgrade
+-------
+Every backend user selects the desired fields once in the
+:guilabel:`Localization Overview`. Until then, the default fields of TYPO3 are
+used. See :ref:`upgrade-steps`.
+
+New features
+------------
+* Backend users select the page fields to edit directly in the
+  :guilabel:`Localization Overview`, see :ref:`usage-field-selector`. The
+  selection is stored per user and can be reset to the default fields of TYPO3.
+* The extension supports TYPO3 v14. TYPO3 v13 and v14 share one implementation
+  based on native TYPO3 features, with a dialog written in TypeScript. FormEngine
+  and DataHandler still process the records.
+* The extension is now called "Extended Localization Overview" instead of
+  "Extended Localization Table". Extension key and package name are unchanged.
+* The new manual is available in English and German.
+
+All Changes
+-----------
+This is a list of all changes in this release: ::
+
+    2026-12-08 [TASK] Publish releases to TER with GitHub Actions (Commit 666c9f4 by Eric Harrer)
+    2026-12-08 [DOCS] Add the changelog of all previous releases (Commit 1422fa2 by Eric Harrer)
+    2026-12-08 [TASK] Add build, test and CI tooling (Commit 458642c by Eric Harrer)
+    2026-12-08 [DOCS] Add an English and a German manual (Commit 741189f by Eric Harrer)
+    2026-12-08 [TASK] Rename extension to Extended Localization Overview (Commit a9b1b13 by Eric Harrer)
+    2026-12-08 [!!!][FEATURE] Select page fields in the Localization Overview (Commit 39b38be by Eric Harrer)
+    2026-12-07 [DOCS] Add binding development guidelines (Commit 3ad8716 by Eric Harrer)
+
+Lists of changes are created before the release commit by using ``git log $(git describe --tags --abbrev=0)..HEAD --abbrev-commit --pretty='%ad %s (Commit %h by %an)' --date=short``.

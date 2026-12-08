@@ -1,0 +1,51 @@
+2.0.0 - 8. Dezember 2026
+========================
+
+.. contents::
+   :local:
+   :depth: 3
+
+Breaking Changes
+----------------
+* Erforderlich sind TYPO3 13.4.18 oder 14.3 sowie PHP 8.2 oder höher. TYPO3 12.4
+  und PHP 8.1 werden nicht mehr unterstützt.
+* Die Felder werden nicht mehr im User TSconfig oder in den
+  :guilabel:`Benutzereinstellungen` festgelegt. Alle zugehörigen Einstellungen
+  entfallen, vorhandene Feldauswahlen werden nicht übernommen.
+* Die globale XCLASS des :php:`UriBuilder` entfällt.
+
+Die vollständige Liste steht unter :ref:`upgrade-breaking-changes`.
+
+Upgrade
+-------
+Alle Backend-Benutzer wählen die gewünschten Felder einmalig in der
+:guilabel:`Übersicht über die Lokalisierung` aus. Bis dahin gelten die
+Standardfelder von TYPO3. Siehe :ref:`upgrade-steps`.
+
+Neue Funktionen
+---------------
+* Backend-Benutzer wählen die zu bearbeitenden Seitenfelder direkt in der
+  :guilabel:`Übersicht über die Lokalisierung` aus, siehe
+  :ref:`usage-field-selector`. Die Auswahl wird pro Benutzer gespeichert und
+  lässt sich auf die Standardfelder von TYPO3 zurücksetzen.
+* Die Extension unterstützt TYPO3 v14. TYPO3 v13 und v14 nutzen dieselbe
+  Implementierung auf Basis nativer TYPO3-Funktionen mit einem in TypeScript
+  geschriebenen Dialog. Die Datensätze verarbeiten weiterhin FormEngine und
+  DataHandler.
+* Die Extension heißt jetzt „Extended Localization Overview“ statt „Extended
+  Localization Table“. Extension-Key und Paketname bleiben unverändert.
+* Das neue Handbuch ist auf Englisch und Deutsch verfügbar.
+
+Alle Änderungen
+---------------
+Alle Änderungen dieses Releases: ::
+
+    2026-12-08 [TASK] Publish releases to TER with GitHub Actions (Commit 666c9f4 by Eric Harrer)
+    2026-12-08 [DOCS] Add the changelog of all previous releases (Commit 1422fa2 by Eric Harrer)
+    2026-12-08 [TASK] Add build, test and CI tooling (Commit 458642c by Eric Harrer)
+    2026-12-08 [DOCS] Add an English and a German manual (Commit 741189f by Eric Harrer)
+    2026-12-08 [TASK] Rename extension to Extended Localization Overview (Commit a9b1b13 by Eric Harrer)
+    2026-12-08 [!!!][FEATURE] Select page fields in the Localization Overview (Commit 39b38be by Eric Harrer)
+    2026-12-07 [DOCS] Add binding development guidelines (Commit 3ad8716 by Eric Harrer)
+
+Änderungslisten werden vor dem Release-Commit mit ``git log $(git describe --tags --abbrev=0)..HEAD --abbrev-commit --pretty='%ad %s (Commit %h by %an)' --date=short`` erstellt.
