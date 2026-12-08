@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<guides xmlns="https://www.phpdoc.org/guides"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="https://www.phpdoc.org/guides ../vendor/phpdocumentor/guides-cli/resources/schema/guides.xsd"
+        links-are-relative="true">
+    <extension class="\T3Docs\Typo3DocsTheme\DependencyInjection\Typo3DocsThemeExtension"
+               project-home="https://github.com/ErHaWeb/l10ntable_extended"
+               project-repository="https://github.com/ErHaWeb/l10ntable_extended"
+               project-issues="https://github.com/ErHaWeb/l10ntable_extended/issues"
+               edit-on-github="ErHaWeb/l10ntable_extended"
+               edit-on-github-branch="main"
+               interlink-shortcode="erhaweb/l10ntable-extended"
+               typo3-core-preferred="stable"
+    />
+    <project title="Extended Localization Overview"
+             release="1.0.3"
+             version="1.0"
+             copyright="since 2023 by Eric Harrer"
+    />
+</guides>
